@@ -2,447 +2,138 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Parnian Ghapandar Kashani</title>
-<meta name="description" content="Parnian Ghapandar Kashani — diffractive optical computing and computational microscopy, UCLA.">
+<meta name="description" content="Parnian Ghapandar Kashani, UCLA ECE. Diffractive optical computing and computational microscopy.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap">
 <style>
-/* Layout: two columns on desktop — a sticky identity rail on the left, a reading column on the right;
-   one column on phones. A thin visible-spectrum band (500–700 nm) is the single decorative element. */
-:root {
-  --bg: #f5f6f8;
-  --surface: #ffffff;
-  --ink: #141820;
-  --muted: #586070;
-  --rule: #dde1e8;
-  --accent: #2b4fbf;
-  --accent-soft: #e6ebfa;
-  --display: "Spectral", "Iowan Old Style", Georgia, serif;
-  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0f1218; --surface: #161a22; --ink: #e7eaf0; --muted: #9aa3b4;
-    --rule: #272d39; --accent: #8fa8ff; --accent-soft: #1c2440; color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0f1218; --surface: #161a22; --ink: #e7eaf0; --muted: #9aa3b4;
-  --rule: #272d39; --accent: #8fa8ff; --accent-soft: #1c2440; color-scheme: dark;
-}
-
+:root { --ink: #1a1a1a; --muted: #666; --link: #1772d0; --link-hover: #f09228; --rule: #e6e6e6; }
 * { box-sizing: border-box; }
-html { color-scheme: light dark; }
-body { margin: 0;
-  background: var(--bg); color: var(--ink);
-  font-family: var(--body); font-size: 16px; line-height: 1.6;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-}
-a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-a:hover { text-decoration-thickness: 2px; }
-a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+body { margin: 0; background: #fff; color: var(--ink); font-family: Lato, Verdana, Helvetica, sans-serif; font-size: 15px; line-height: 1.55; }
+a { color: var(--link); text-decoration: none; }
+a:hover, a:focus { color: var(--link-hover); }
+.page { max-width: 820px; margin: 0 auto; padding: 40px 20px 60px; }
 
-.spectrum {
-  height: 4px; margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
-  background: linear-gradient(90deg, #00ff92 0%, #5eff00 18%, #c3ff00 30%, #ffef00 42%, #ffb000 55%, #ff6a00 68%, #ff2100 82%, #c00000 100%);
-}
-.wrap {
-  max-width: 1080px; margin: 0 auto; padding-block: 56px 72px;
-  display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 64px;
-}
-@media (max-width: 820px) { .wrap { grid-template-columns: 1fr; gap: 36px; padding-block: 32px 56px; } }
-
-/* Identity rail */
-.rail { align-self: start; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 40px); }
-@media (max-width: 820px) { .rail { position: static; } }
-.portrait { width: 132px; height: 132px; border-radius: 50%; object-fit: cover; display: block; margin: 0 0 20px; border: 1px solid var(--rule); background: var(--surface); }
-.rail h1 {
-  font-family: var(--display); font-weight: 500; font-size: 2.1rem; line-height: 1.12;
-  margin: 0 0 12px; text-wrap: balance; letter-spacing: -0.01em;
-}
-.role { margin: 0 0 20px; color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
-.links { list-style: none; padding: 0; margin: 0 0 20px; display: grid; gap: 6px; font-size: 0.95rem; }
-.email-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.email { font-family: var(--mono); font-size: 0.85rem; user-select: all; word-break: break-all; }
-.copy {
-  font: 500 0.75rem var(--body); color: var(--accent); background: var(--accent-soft);
-  border: 0; border-radius: 4px; padding: 3px 8px; cursor: pointer;
-}
-.scale {
-  font-family: var(--mono); font-size: 0.72rem; color: var(--muted);
-  display: flex; justify-content: space-between; border-top: 1px solid var(--rule); padding-top: 8px; margin-top: 8px;
-}
-nav.toc { margin-top: 28px; display: grid; gap: 4px; font-size: 0.9rem; }
-nav.toc a { color: var(--muted); text-decoration: none; }
-nav.toc a:hover { color: var(--accent); }
-@media (max-width: 820px) { nav.toc { display: none; } }
-
-/* Reading column */
-main { min-width: 0; display: grid; gap: 56px; }
-section { scroll-margin-top: 24px; }
-h2 {
-  font-family: var(--body); font-weight: 600; font-size: 0.78rem; text-transform: uppercase;
-  letter-spacing: 0.12em; color: var(--muted); margin: 0 0 20px; padding-bottom: 8px; border-bottom: 1px solid var(--rule);
-}
-.about p { font-family: var(--display); font-size: 1.22rem; line-height: 1.6; margin: 0 0 14px; max-width: 62ch; }
-.about p:last-child { margin-bottom: 0; }
-
-.theme { margin-bottom: 32px; }
-.theme:last-child { margin-bottom: 0; }
-.theme > h3 { font-family: var(--display); font-weight: 500; font-size: 1.35rem; margin: 0 0 16px; }
-.project { display: grid; gap: 4px; padding: 16px 0; border-top: 1px solid var(--rule); }
-.project:first-of-type { border-top: 0; padding-top: 0; }
-.project h4 { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.4; }
-.project p { margin: 0; color: var(--ink); max-width: 68ch; }
-.tag { font-family: var(--mono); font-size: 0.75rem; color: var(--accent); }
-
-ol.pubs { list-style: none; padding: 0; margin: 0; display: grid; gap: 20px; counter-reset: pub; }
-ol.pubs li { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); counter-increment: pub; }
-ol.pubs li::before { content: "[" counter(pub) "]"; font-family: var(--mono); font-size: 0.8rem; color: var(--muted); padding-top: 3px; }
-.ptitle { font-family: var(--display); font-size: 1.12rem; font-weight: 500; line-height: 1.4; display: block; }
-.authors { color: var(--muted); font-size: 0.92rem; display: block; }
-.authors b { color: var(--ink); font-weight: 600; }
-.venue { font-size: 0.92rem; display: block; }
-.venue i { font-style: italic; }
-.status {
-  display: inline-block; font: 500 0.7rem var(--body); text-transform: uppercase; letter-spacing: 0.06em;
-  padding: 1px 6px; border-radius: 3px; margin-left: 6px; vertical-align: 1px;
-  background: var(--accent-soft); color: var(--accent);
+header { display: flex; gap: 32px; align-items: center; margin-bottom: 28px; }
+header .text { flex: 1; min-width: 0; }
+header h1 { font-weight: 400; font-size: 32px; margin: 0 0 14px; text-align: center; }
+header p { margin: 0 0 12px; }
+header .links { text-align: center; margin-top: 16px; }
+header img { width: 190px; height: 190px; border-radius: 50%; object-fit: cover; flex: none; }
+@media (max-width: 640px) {
+  header { flex-direction: column-reverse; gap: 16px; }
+  header img { width: 150px; height: 150px; }
 }
 
-dl.rows { margin: 0; display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 12px 16px; }
-dl.rows dt { font-family: var(--mono); font-size: 0.82rem; color: var(--muted); padding-top: 2px; font-variant-numeric: tabular-nums; }
-dl.rows dd { margin: 0; }
-dl.rows dd .sub { display: block; color: var(--muted); font-size: 0.92rem; }
+h2 { font-size: 21px; font-weight: 400; margin: 36px 0 12px; }
+ul.news { margin: 0; padding-left: 0; list-style: none; }
+ul.news li { display: grid; grid-template-columns: 76px 1fr; gap: 8px; margin-bottom: 6px; }
+ul.news .date { color: var(--muted); }
 
-footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--rule); padding-top: 16px; }
+.paper { margin-bottom: 20px; }
+.paper .title { font-weight: 700; }
+.paper .authors b { font-weight: 700; }
+.paper em { font-style: italic; }
+.paper .summary { margin: 4px 0 0; }
 
-.wavefield { margin: 0 0 8px; }
-.wavefield canvas { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 1200 / 440; border-radius: 8px; background: #05070c; }
-.wavefield figcaption, .art-pair figcaption { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); margin-top: 6px; }
-.art-pair { margin: 12px 0 6px; max-width: 300px; }
-.art-pair .imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.art-pair a { display: block; border-radius: 5px; overflow: hidden; border: 1px solid var(--rule); background: #05070a; }
-.art-pair img { display: block; width: 100%; height: auto; aspect-ratio: 762 / 1070; object-fit: cover; transition: transform .3s ease; }
-.art-pair a:hover img { transform: scale(1.02); }
-@media (prefers-reduced-motion: reduce) { .art-pair img { transition: none; } .art-pair a:hover img { transform: none; } }
+ul.plain { margin: 0; padding-left: 20px; }
+ul.plain li { margin-bottom: 8px; }
+.muted { color: var(--muted); }
+
+footer { margin-top: 48px; font-size: 13px; color: var(--muted); text-align: right; }
 </style>
 </head>
 <body>
+<div class="page">
 
-<div class="spectrum" aria-hidden="true"></div>
-<div class="wrap">
-  <aside class="rail">
-    <img class="portrait" src="photo.jpg" alt="Portrait of Parnian Ghapandar Kashani" width="132" height="132">
+<header>
+  <div class="text">
     <h1>Parnian Ghapandar Kashani</h1>
-    <p class="role">B.S. ECE, UCLA<br>Ozcan Research Group · Advisor: Prof. Aydogan Ozcan</p>
-    <ul class="links">
-      <li class="email-row"><span class="email" id="email">parniangk2005@ucla.edu</span><button class="copy" id="copy-email" type="button">Copy</button></li>
-      <li><a href="https://scholar.google.com/citations?user=IfAHL5MAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
-      <li><a href="https://innovate.ee.ucla.edu/" target="_blank" rel="noopener">Ozcan Research Group</a></li>
-      <li>Los Angeles, CA</li>
-    </ul>
-    <div class="scale" aria-hidden="true"><span>500 nm</span><span>600</span><span>700 nm</span></div>
-    <nav class="toc" aria-label="Sections">
-      <a href="#research">Research</a>
-      <a href="#publications">Publications</a>
-      <a href="#talks">Talks</a>
-      <a href="#honors">Honors</a>
-      <a href="#mentoring">Teaching &amp; mentoring</a>
-    </nav>
-  </aside>
+    <p>I'm a senior in Electrical and Computer Engineering at UCLA. Since June 2024 I've been doing research in <a href="https://innovate.ee.ucla.edu/">Prof. Aydogan Ozcan's lab</a>.</p>
+    <p>I work on two problems. The first is diffractive optical processors, thin passive layers that do part of a neural network's computation with light. The second is deep-learning reconstruction for label-free and fluorescence lifetime microscopy.</p>
+    <p>I'm applying to PhD programs for Fall 2027.</p>
+    <p class="links">
+      <a href="mailto:parniangk2005@ucla.edu">Email</a> &nbsp;/&nbsp;
+      <a href="https://scholar.google.com/citations?user=IfAHL5MAAAAJ&amp;hl=en">Google Scholar</a> &nbsp;/&nbsp;
+      <a href="https://github.com/ghapanda">GitHub</a>
+    </p>
+  </div>
+  <img src="photo.jpg" alt="Photo of Parnian Ghapandar Kashani">
+</header>
 
-  <main>
-    <figure class="wavefield" role="img" aria-label="Illustration: a laser beam passes through a lens and a prism, splits into a spectrum, crosses three diffractive layers, and lands on a grid of red and blue detectors">
-      <canvas id="opticsArt" width="1200" height="440"></canvas>
-    </figure>
+<h2>News</h2>
+<ul class="news">
+  <li><span class="date">Feb 2027</span><span>Giving an oral talk on optical deepfake detection at SPIE Photonics West.</span></li>
+  <li><span class="date">Oct 2026</span><span>New preprint on <a href="https://arxiv.org/abs/2610.23070">wavelength diversity in optical computing</a>, now under review.</span></li>
+  <li><span class="date">2026</span><span>Received the Optica Women Scholars Fellowship.</span></li>
+  <li><span class="date">2026</span><span>Our <a href="https://doi.org/10.1186/s43593-026-00143-y">deepfake detection paper</a> came out in <em>eLight</em>, and I presented it at Frontiers in Optics.</span></li>
+  <li><span class="date">2026</span><span>Our <a href="https://doi.org/10.1186/s43074-026-00277-9">super-resolved FLIM paper</a> came out in <em>PhotoniX</em>.</span></li>
+</ul>
 
-    <section class="about" aria-label="About">
-      <p>I am an undergraduate in ECE at UCLA (B.S. expected June 2027) and a researcher in Professor Aydogan Ozcan’s group, where I have worked since June 2024.</p>
-      <p>My work sits between optics and learning: diffractive optical processors that carry out inference in free space, and deep-learning reconstruction for label-free and fluorescence lifetime microscopy. I am applying to PhD programs for Fall 2027.</p>
-    </section>
+<h2>Publications</h2>
 
-    <section id="research">
-      <h2>Research</h2>
-
-      <div class="theme">
-        <h3>Diffractive optical computing and imaging</h3>
-        <div class="project">
-          <h4>Multiplexed optical neural computing for deepfake video detection</h4>
-          <p>A hybrid system that pairs a lightweight digital encoder with a spatially multiplexed optical decoder on a programmable spatial light modulator. The experimental system (SLM, 4f relay, camera) reached 97.79% accuracy on facially manipulated deepfakes. Current work uses harmonic encoding to scale from 100 toward 800 parallel videos on an 8-megapixel SLM.</p>
-          <span class="tag">eLight 2026 · FiO 2026 · Photonics West 2027</span>
-          <figure class="art-pair">
-            <a href="deepfake-art.jpg" target="_blank" rel="noopener"><img src="deepfake-art.jpg" alt="Artwork: a face assembled from video frames, with video streams flowing into a gold-framed SLM; green light passes two diffractive layers and lands on a curved panel of paired red and blue detectors" width="762" height="1070" loading="lazy"></a>
-          </figure>
-        </div>
-        <div class="project">
-          <h4>Nonlinear computing with linear diffractive processors</h4>
-          <p>A harmonic phase-encoding framework in which trainable, spatially varying point-spread functions act as Fourier coefficient banks, so each output pixel of a linear diffractive processor approximates a target nonlinear function. Extended to multivariate mappings over transformer activations and vision-language embeddings.</p>
-        </div>
-        <div class="project">
-          <h4>Wavelength diversity in diffractive optical processors</h4>
-          <p>Camera-in-the-loop training that combines a differentiable physics model, camera measurements, and trust-region optimization to tune SLM phase patterns and illumination weights, reducing experimental error by 38% across 25 target functions.</p>
-          <span class="tag">arXiv 2026 · under review, Nat. Comput. Sci.</span>
-        </div>
-        <div class="project">
-          <h4>Single-pixel diffractive quantitative phase imaging and virtual staining</h4>
-          <p>A differentiable single-pixel QPI system with a learnable aperture and a time-multiplexed diffractive encoder. Phase reconstructions reach a Pearson correlation coefficient of 0.99 on cells and tissue; the same approach produces virtual H&amp;E images of kidney, skin, and liver tissue.</p>
-        </div>
-      </div>
-
-      <div class="theme">
-        <h3>Computational microscopy</h3>
-        <div class="project">
-          <h4>Pixel super-resolved fluorescence lifetime imaging with deep learning</h4>
-          <p>Reconstruction of high-resolution multispectral fluorescence intensity and lifetime maps from undersampled measurements, comparing conditional GANs, Brownian-bridge diffusion, and flow-matching models. Achieved a 25× increase in output space-bandwidth product for faster scanning in endoscopy-compatible FLIM systems.</p>
-          <span class="tag">PhotoniX 2026 · HHMI talk 2026</span>
-        </div>
-        <div class="project">
-          <h4>Virtual histological staining from label-free FLIM</h4>
-          <p>A paired FLIM–H&amp;E dataset from 40 patients, a Laguerre-expansion deconvolution pipeline for lifetime maps, multiresolution registration, and a cascaded virtual-staining network bridging 7.5 µm FLIM pixels and 0.5 µm histology.</p>
-          <span class="tag">HHMI poster 2025</span>
-        </div>
-        <div class="project">
-          <h4>Virtual Congo red staining and amyloid birefringence imaging</h4>
-          <p>Adapted a wide-field microscope for birefringence imaging with a polarizer–analyzer pair, built a five-exposure high-dynamic-range pipeline, and am training a network that produces virtual Congo red and birefringence images from label-free autofluorescence.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="publications">
-      <h2>Publications and patent</h2>
-      <ol class="pubs">
-        <li><div>
-          <a class="ptitle" href="https://doi.org/10.1186/s43593-026-00143-y" target="_blank" rel="noopener">Scalable, energy-efficient optical-neural architecture for multiplexed deepfake video detection</a>
-          <span class="authors"><b>P. Ghapandar Kashani</b>, S. Chen, and A. Ozcan</span>
-          <span class="venue"><i>eLight</i> 6, 27 (2026)</span>
-        </div></li>
-        <li><div>
-          <a class="ptitle" href="https://doi.org/10.1186/s43074-026-00277-9" target="_blank" rel="noopener">Pixel super-resolved fluorescence lifetime imaging using deep neural networks</a>
-          <span class="authors">P. Casteleiro Costa, <b>P. Ghapandar Kashani</b>, X. Liu, A. Chen, A. Portes, J. Bec, L. Marcu, and A. Ozcan</span>
-          <span class="venue"><i>PhotoniX</i> 7, 56 (2026)</span>
-        </div></li>
-        <li><div>
-          <a class="ptitle" href="https://arxiv.org/abs/2610.23070" target="_blank" rel="noopener">Wavelength diversity expands the expressive power of optical computing</a>
-          <span class="authors">S. Chen, C. Y. Shen, <b>P. Ghapandar Kashani</b>, Y. Cheng, and A. Ozcan</span>
-          <span class="venue">arXiv:2610.23070 (2026)<span class="status">Under review, Nat. Comput. Sci.</span></span>
-        </div></li>
-        <li><div>
-          <span class="ptitle">Scalable, energy-efficient optical-neural architecture for multiplexed deepfake media detection</span>
-          <span class="authors">A. Ozcan, <b>P. Ghapandar Kashani</b>, and S. Chen</span>
-          <span class="venue">Patent application, filed through UCLA, 2026<span class="status">Pending</span></span>
-        </div></li>
-      </ol>
-    </section>
-
-    <section id="talks">
-      <h2>Talks and posters</h2>
-      <dl class="rows">
-        <dt>2027</dt><dd>Deepfake screening via multiplexed diffractive optical computing<span class="sub">Oral (accepted), SPIE Photonics West, February 2027</span></dd>
-        <dt>2026</dt><dd>Optical-neural architecture for energy-efficient deepfake video detection<span class="sub">Oral, Frontiers in Optics + Laser Science</span></dd>
-        <dt>2026</dt><dd>Pixel super-resolved fluorescence lifetime imaging using deep learning<span class="sub">Oral, HHMI Research Symposium, UCLA</span></dd>
-        <dt>2025</dt><dd>Super-resolved virtual histological staining of unlabeled FLIM<span class="sub">Poster, HHMI Research Symposium, UCLA</span></dd>
-      </dl>
-    </section>
-
-    <section id="honors">
-      <h2>Honors and fellowships</h2>
-      <dl class="rows">
-        <dt>2026</dt><dd>Optica Women Scholars Fellowship<span class="sub">Optica Foundation, awarded to 20 women in optics and photonics worldwide</span></dd>
-        <dt>2026</dt><dd>Iranian Scholarship Foundation Award<span class="sub">Merit scholarship for Iranian American undergraduates</span></dd>
-        <dt>2025</dt><dd>Departmental Scholar, UCLA Electrical &amp; Computer Engineering<span class="sub">Concurrent B.S./M.S. program, by department nomination</span></dd>
-        <dt>2025</dt><dd>John DeGroff Haller Memorial Scholarship<span class="sub">UCLA merit award in electrical engineering</span></dd>
-        <dt>2024</dt><dd>Break Through Tech AI Fellowship<span class="sub">Cornell Tech machine-learning program</span></dd>
-      </dl>
-    </section>
-
-    <section id="mentoring">
-      <h2>Teaching and mentoring</h2>
-      <dl class="rows">
-        <dt>ACM</dt><dd>Undergraduate research mentor, ACM at UCLA<span class="sub">Mentored six engineering and computer science undergraduates on entering research</span></dd>
-        <dt>Lab</dt><dd>High school research mentor, Ozcan Research Group<span class="sub">Supervised two high school researchers in computational imaging and deep learning</span></dd>
-        <dt>ECE</dt><dd>Lab teaching assistant and mentor, UCLA ECE<span class="sub">Mentored first-year and transfer students in EE labs and embedded-control projects</span></dd>
-      </dl>
-    </section>
-
-    <footer>Parnian Ghapandar Kashani · UCLA · Updated November 2026</footer>
-  </main>
+<div class="paper">
+  <a class="title" href="https://doi.org/10.1186/s43593-026-00143-y">Scalable, energy-efficient optical-neural architecture for multiplexed deepfake video detection</a><br>
+  <span class="authors"><b>P. Ghapandar Kashani</b>, S. Chen, A. Ozcan</span><br>
+  <em>eLight</em>, 2026 &nbsp;·&nbsp; <a href="https://doi.org/10.1186/s43593-026-00143-y">paper</a>
+  <p class="summary">A small digital encoder paired with an optical decoder on a spatial light modulator. It screens many videos in parallel and reached 97.8% accuracy in experiments.</p>
 </div>
 
-<script>
-document.getElementById('copy-email').addEventListener('click', function () {
-  var btn = this, text = document.getElementById('email').textContent;
-  function selectIt() {
-    var r = document.createRange(); r.selectNodeContents(document.getElementById('email'));
-    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
-    btn.textContent = 'Selected';
-  }
-  try {
-    navigator.clipboard.writeText(text).then(function () { btn.textContent = 'Copied'; }, selectIt);
-  } catch (e) { selectIt(); }
-  setTimeout(function () { btn.textContent = 'Copy'; }, 2000);
-});
-</script>
-<script>
-(function () {
-  var cv = document.getElementById('opticsArt');
-  if (!cv || !cv.getContext) return;
-  var W = 1200, H = 440, dpr = Math.min(2, window.devicePixelRatio || 1);
-  cv.width = W * dpr; cv.height = H * dpr;
-  var out = cv.getContext('2d');
-  var base = document.createElement('canvas'); base.width = W * dpr; base.height = H * dpr;
-  var g = base.getContext('2d'); g.scale(dpr, dpr);
-  var seed = 11; function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
-  var SPEC = ['#ff2d3a', '#ff8c1a', '#ffe14a', '#45ff7a', '#22e3ff', '#3a6dff', '#a14bff'];
-  var beamY = 222, i, j, k;
+<div class="paper">
+  <a class="title" href="https://doi.org/10.1186/s43074-026-00277-9">Pixel super-resolved fluorescence lifetime imaging using deep neural networks</a><br>
+  <span class="authors">P. Casteleiro Costa, <b>P. Ghapandar Kashani</b>, X. Liu, A. Chen, A. Portes, J. Bec, L. Marcu, A. Ozcan</span><br>
+  <em>PhotoniX</em>, 2026 &nbsp;·&nbsp; <a href="https://doi.org/10.1186/s43074-026-00277-9">paper</a>
+  <p class="summary">Recovers high-resolution lifetime and intensity maps from undersampled FLIM scans, a 25× gain in space-bandwidth product that allows faster scanning.</p>
+</div>
 
-  function glow(pts, color, w, blur, alpha) {
-    g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = alpha == null ? 1 : alpha;
-    g.lineCap = 'round'; g.lineJoin = 'round';
-    g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); for (var n = 1; n < pts.length; n++) g.lineTo(pts[n][0], pts[n][1]);
-    g.strokeStyle = color; g.lineWidth = w; g.shadowColor = color; g.shadowBlur = blur; g.stroke();
-    g.shadowBlur = 0; g.strokeStyle = 'rgba(255,255,255,0.75)'; g.lineWidth = Math.max(0.6, w * 0.3); g.stroke();
-    g.restore();
-  }
-  function dot(x, y, r, color, a) {
-    g.save(); g.globalCompositeOperation = 'lighter';
-    var gr = g.createRadialGradient(x, y, 0, x, y, r);
-    gr.addColorStop(0, 'rgba(255,255,255,' + (a || 1) + ')'); gr.addColorStop(0.25, color); gr.addColorStop(1, 'rgba(0,0,0,0)');
-    g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); g.restore();
-  }
+<div class="paper">
+  <a class="title" href="https://arxiv.org/abs/2610.23070">Wavelength diversity expands the expressive power of optical computing</a><br>
+  <span class="authors">S. Chen, C. Y. Shen, <b>P. Ghapandar Kashani</b>, Y. Cheng, A. Ozcan</span><br>
+  arXiv, 2026 (under review) &nbsp;·&nbsp; <a href="https://arxiv.org/abs/2610.23070">arXiv</a>
+  <p class="summary">Camera-in-the-loop training of SLM phases and illumination weights across wavelengths. It cut experimental error by 38% over 25 target functions.</p>
+</div>
 
-  // background
-  var bg = g.createRadialGradient(620, 200, 40, 620, 220, 760);
-  bg.addColorStop(0, '#0d1838'); bg.addColorStop(0.55, '#070c1f'); bg.addColorStop(1, '#03050c');
-  g.fillStyle = bg; g.fillRect(0, 0, W, H);
-  for (i = 0; i < 170; i++) { var sx = rnd() * W, sy = rnd() * H * 0.78, sr = rnd() * 1.1 + 0.2;
-    g.fillStyle = 'rgba(180,200,255,' + (0.15 + rnd() * 0.5) + ')'; g.beginPath(); g.arc(sx, sy, sr, 0, 7); g.fill(); }
+<div class="paper">
+  <span class="title">Scalable, energy-efficient optical-neural architecture for multiplexed deepfake media detection</span><br>
+  <span class="authors">A. Ozcan, <b>P. Ghapandar Kashani</b>, S. Chen</span><br>
+  U.S. patent application, filed through UCLA, 2026 (pending)
+</div>
 
-  // perspective floor grid
-  g.save(); g.strokeStyle = 'rgba(80,140,255,0.22)'; g.lineWidth = 1;
-  var hz = 338, vx = 600;
-  for (i = -16; i <= 16; i++) { g.beginPath(); g.moveTo(vx + i * 14, hz); g.lineTo(vx + i * 150, H); g.stroke(); }
-  for (i = 0; i < 9; i++) { var yy = hz + Math.pow(i / 8, 1.8) * (H - hz); g.globalAlpha = 0.4 + i * 0.07; g.beginPath(); g.moveTo(0, yy); g.lineTo(W, yy); g.stroke(); }
-  g.restore();
-  var fog = g.createLinearGradient(0, hz - 10, 0, hz + 30); fog.addColorStop(0, 'rgba(7,12,31,0)'); fog.addColorStop(0.5, 'rgba(60,110,255,0.10)'); fog.addColorStop(1, 'rgba(7,12,31,0)');
-  g.fillStyle = fog; g.fillRect(0, hz - 10, W, 40);
+<h2>Current projects</h2>
+<ul class="plain">
+  <li><b>Nonlinear functions from linear optics.</b> Harmonic phase encoding that lets a linear diffractive processor approximate nonlinear functions, including activations from transformers and vision-language models.</li>
+  <li><b>Single-pixel phase imaging.</b> A differentiable single-pixel QPI system with a learned aperture. It also produces virtual H&amp;E staining of kidney, skin and liver tissue.</li>
+  <li><b>Virtual staining from label-free FLIM.</b> A paired FLIM and H&amp;E dataset from 40 patients, with a cascaded network that bridges 7.5 µm FLIM pixels and 0.5 µm histology.</li>
+  <li><b>Virtual Congo red staining.</b> Birefringence imaging on a modified wide-field microscope, used to train a network that predicts amyloid staining from autofluorescence.</li>
+</ul>
 
-  // Airy pattern (upper left)
-  g.save(); g.globalCompositeOperation = 'lighter';
-  for (i = 9; i >= 1; i--) { g.strokeStyle = 'rgba(120,170,255,' + (0.05 + 0.25 / i) + ')'; g.lineWidth = i === 1 ? 5 : 2;
-    g.beginPath(); g.arc(165, 86, i * 7.5, 0, Math.PI * 2); g.stroke(); }
-  g.restore(); dot(165, 86, 16, 'rgba(160,200,255,0.9)');
+<h2>Talks</h2>
+<ul class="plain">
+  <li>Deepfake screening via multiplexed diffractive optical computing. <span class="muted">SPIE Photonics West, Feb 2027 (oral, upcoming)</span></li>
+  <li>Optical-neural architecture for energy-efficient deepfake video detection. <span class="muted">Frontiers in Optics + Laser Science, 2026 (oral)</span></li>
+  <li>Pixel super-resolved fluorescence lifetime imaging using deep learning. <span class="muted">HHMI Research Symposium, UCLA, 2026 (oral)</span></li>
+  <li>Super-resolved virtual histological staining of unlabeled FLIM. <span class="muted">HHMI Research Symposium, UCLA, 2025 (poster)</span></li>
+</ul>
 
-  // ring resonator on the floor
-  g.save(); g.translate(690, 386); g.scale(1, 0.32);
-  for (i = 0; i < 3; i++) { g.globalCompositeOperation = 'lighter'; g.strokeStyle = 'rgba(255,170,60,' + (0.55 - i * 0.15) + ')';
-    g.shadowColor = '#ff9a2e'; g.shadowBlur = 18; g.lineWidth = 6 - i * 2; g.beginPath(); g.arc(0, 0, 70 + i * 3, 0, Math.PI * 2); g.stroke(); }
-  g.restore();
-  glow([[560, 410], [820, 410]], 'rgba(255,160,50,0.9)', 2.5, 12, 0.8);
+<h2>Honors</h2>
+<ul class="plain">
+  <li>Optica Women Scholars Fellowship, 2026</li>
+  <li>Iranian Scholarship Foundation Award, 2026</li>
+  <li>Departmental Scholar (concurrent B.S./M.S.), UCLA ECE, 2025</li>
+  <li>John DeGroff Haller Memorial Scholarship, UCLA, 2025</li>
+  <li>Break Through Tech AI Fellowship, Cornell Tech, 2024</li>
+</ul>
 
-  // laser head
-  g.save();
-  var lg = g.createLinearGradient(0, 196, 0, 248); lg.addColorStop(0, '#3a4766'); lg.addColorStop(0.5, '#1a2236'); lg.addColorStop(1, '#0c111d');
-  g.fillStyle = lg; g.strokeStyle = 'rgba(255,196,90,0.85)'; g.lineWidth = 2;
-  g.beginPath(); g.roundRect ? g.roundRect(46, 198, 96, 48, 6) : g.rect(46, 198, 96, 48); g.fill(); g.stroke();
-  for (i = 0; i < 5; i++) { g.fillStyle = 'rgba(255,196,90,0.35)'; g.fillRect(58 + i * 12, 206, 6, 32); }
-  g.restore();
-  dot(142, beamY, 22, 'rgba(255,255,255,0.8)');
+<h2>Teaching and mentoring</h2>
+<ul class="plain">
+  <li>Mentored two high school researchers in the Ozcan lab</li>
+  <li>Undergraduate research mentor, ACM at UCLA (six students)</li>
+  <li>Lab teaching assistant, UCLA ECE</li>
+</ul>
 
-  // lens
-  var lx = 262;
-  glow([[142, beamY], [lx, beamY]], 'rgba(220,235,255,0.9)', 5, 18);
-  g.save();
-  var lens = g.createLinearGradient(lx - 22, 0, lx + 22, 0); lens.addColorStop(0, 'rgba(120,200,255,0.12)'); lens.addColorStop(0.5, 'rgba(200,235,255,0.32)'); lens.addColorStop(1, 'rgba(120,200,255,0.12)');
-  g.beginPath(); g.moveTo(lx, beamY - 82); g.quadraticCurveTo(lx + 34, beamY, lx, beamY + 82); g.quadraticCurveTo(lx - 34, beamY, lx, beamY - 82);
-  g.fillStyle = lens; g.fill(); g.strokeStyle = 'rgba(200,232,255,0.75)'; g.lineWidth = 1.5; g.shadowColor = '#8fd0ff'; g.shadowBlur = 10; g.stroke();
-  g.beginPath(); g.moveTo(lx - 4, beamY - 60); g.quadraticCurveTo(lx + 8, beamY - 20, lx + 2, beamY + 10); g.strokeStyle = 'rgba(255,255,255,0.45)'; g.lineWidth = 2; g.shadowBlur = 0; g.stroke();
-  g.restore();
-
-  // prism
-  var A = [388, 305], B = [478, 135], C = [568, 305], entry = [432, beamY], exit = [529, 232];
-  glow([[lx, beamY], entry], 'rgba(230,240,255,0.95)', 4.5, 18);
-  g.save();
-  var pg = g.createLinearGradient(388, 300, 568, 140); pg.addColorStop(0, 'rgba(110,170,255,0.10)'); pg.addColorStop(0.5, 'rgba(210,230,255,0.26)'); pg.addColorStop(1, 'rgba(160,120,255,0.12)');
-  g.beginPath(); g.moveTo(A[0], A[1]); g.lineTo(B[0], B[1]); g.lineTo(C[0], C[1]); g.closePath(); g.fillStyle = pg; g.fill();
-  g.strokeStyle = 'rgba(215,232,255,0.85)'; g.lineWidth = 1.6; g.shadowColor = '#9cc8ff'; g.shadowBlur = 14; g.stroke(); g.restore();
-  glow([entry, exit], 'rgba(255,255,255,0.8)', 3.5, 10, 0.75);
-
-  // diffractive layers
-  var layers = [770, 845, 920];
-  function panel(x) {
-    var tl = [x, 112], tr = [x + 36, 94], br = [x + 36, 330], bl = [x, 350];
-    g.save(); g.beginPath(); g.moveTo(tl[0], tl[1]); g.lineTo(tr[0], tr[1]); g.lineTo(br[0], br[1]); g.lineTo(bl[0], bl[1]); g.closePath();
-    g.fillStyle = 'rgba(70,110,220,0.10)'; g.fill(); g.clip();
-    for (var yy = 90; yy < 352; yy += 7) for (var xx = x; xx < x + 36; xx += 6) {
-      var h = (Math.sin(xx * 0.21 + yy * 0.07) + Math.sin(yy * 0.13 - xx * 0.05) + rnd() * 0.9) * 70 + 200;
-      g.fillStyle = 'hsla(' + h.toFixed(0) + ',90%,62%,' + (0.10 + rnd() * 0.22).toFixed(2) + ')'; g.fillRect(xx, yy, 5, 6); }
-    g.restore();
-    g.save(); g.beginPath(); g.moveTo(tl[0], tl[1]); g.lineTo(tr[0], tr[1]); g.lineTo(br[0], br[1]); g.lineTo(bl[0], bl[1]); g.closePath();
-    g.strokeStyle = 'rgba(190,220,255,0.7)'; g.lineWidth = 1.4; g.shadowColor = '#7fb4ff'; g.shadowBlur = 12; g.stroke(); g.restore();
-  }
-  var segs = [];
-  // spectrum fan from prism to first layer
-  var hits = [];
-  for (k = 0; k < SPEC.length; k++) {
-    var ang = -0.30 + k * 0.085, y1 = exit[1] + Math.tan(ang) * (layers[0] + 18 - exit[0]);
-    glow([exit, [layers[0] + 18, y1]], SPEC[k], 3, 16, 0.95);
-    segs.push([exit, [layers[0] + 18, y1], SPEC[k]]); hits.push(y1);
-  }
-  panel(layers[0]);
-  // scattering between layers
-  var prev = hits.map(function (y) { return [layers[0] + 18, y]; });
-  for (var L = 1; L < layers.length; L++) {
-    var next = []; for (i = 0; i < 9; i++) next.push([layers[L] + 18, 128 + i * 25 + (rnd() - 0.5) * 10]);
-    for (i = 0; i < prev.length; i++) for (j = 0; j < next.length; j++) if (rnd() < 0.45) {
-      var col = 'hsla(' + (215 + rnd() * 60).toFixed(0) + ',95%,65%,1)';
-      glow([prev[i], next[j]], col, 1.1, 8, 0.35); if (rnd() < 0.25) segs.push([prev[i], next[j], col]); }
-    panel(layers[L]); prev = next;
-  }
-  // detector panel
-  var dtl = [1048, 118], dtr = [1150, 92], dbr = [1150, 352], dbl = [1048, 336];
-  g.save(); g.beginPath(); g.moveTo(dtl[0], dtl[1]); g.lineTo(dtr[0], dtr[1]); g.lineTo(dbr[0], dbr[1]); g.lineTo(dbl[0], dbl[1]); g.closePath();
-  g.fillStyle = 'rgba(20,30,60,0.55)'; g.fill(); g.strokeStyle = 'rgba(190,215,255,0.65)'; g.lineWidth = 1.4; g.shadowColor = '#6f9cff'; g.shadowBlur = 10; g.stroke(); g.restore();
-  var dets = [];
-  for (i = 0; i < 6; i++) for (j = 0; j < 2; j++) {
-    var dx = 1074 + j * 50, dy = 140 + i * 36 - j * 12;
-    dets.push([dx, dy, (i + j) % 2 ? '#3d7bff' : '#ff3b45']);
-  }
-  for (i = 0; i < prev.length; i++) for (j = 0; j < dets.length; j++) if (rnd() < 0.5) {
-    var c2 = 'hsla(' + (205 + rnd() * 70).toFixed(0) + ',95%,66%,1)';
-    glow([prev[i], [dets[j][0], dets[j][1]]], c2, 1, 8, 0.3); if (rnd() < 0.3) segs.push([prev[i], [dets[j][0], dets[j][1]], c2]); }
-  dets.forEach(function (d) {
-    g.save(); g.strokeStyle = d[2]; g.globalAlpha = 0.55; g.lineWidth = 1.2; g.beginPath(); g.arc(d[0], d[1], 12, 0, 7); g.stroke(); g.restore();
-    dot(d[0], d[1], 15, d[2]);
-  });
-  // vignette
-  var vg = g.createRadialGradient(W / 2, H / 2, H * 0.4, W / 2, H / 2, W * 0.7); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.55)');
-  g.fillStyle = vg; g.fillRect(0, 0, W, H);
-
-  // photons travelling along the light paths
-  segs.unshift([[142, beamY], [lx, beamY], '#ffffff'], [[lx, beamY], entry, '#ffffff']);
-  var ph = []; for (i = 0; i < 46; i++) ph.push({ s: Math.floor(rnd() * segs.length), t: rnd(), v: 0.004 + rnd() * 0.006 });
-  function draw() {
-    out.setTransform(1, 0, 0, 1, 0, 0); out.drawImage(base, 0, 0); out.setTransform(dpr, 0, 0, dpr, 0, 0);
-    out.globalCompositeOperation = 'lighter';
-    ph.forEach(function (p) {
-      var sg = segs[p.s], x = sg[0][0] + (sg[1][0] - sg[0][0]) * p.t, y = sg[0][1] + (sg[1][1] - sg[0][1]) * p.t;
-      var gr = out.createRadialGradient(x, y, 0, x, y, 6); gr.addColorStop(0, 'rgba(255,255,255,0.95)'); gr.addColorStop(0.4, sg[2]); gr.addColorStop(1, 'rgba(0,0,0,0)');
-      out.fillStyle = gr; out.beginPath(); out.arc(x, y, 6, 0, 7); out.fill();
-    });
-    out.globalCompositeOperation = 'source-over';
-  }
-  function step() { ph.forEach(function (p) { p.t += p.v; if (p.t > 1) { p.t = 0; p.s = Math.floor(Math.random() * segs.length); } }); }
-  draw();
-  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var visible = true;
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(cv);
-  (function loop() { if (visible && !document.hidden) { step(); draw(); } requestAnimationFrame(loop); })();
-})();
-</script>
+<footer>Last updated December 2026</footer>
+</div>
 </body>
 </html>
